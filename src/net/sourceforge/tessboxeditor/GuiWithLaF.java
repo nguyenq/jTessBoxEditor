@@ -21,6 +21,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
 
+import com.formdev.flatlaf.*;
+
 public class GuiWithLaF extends GuiWithFont {
     private final static Logger logger = Logger.getLogger(GuiWithLaF.class.getName());
     
@@ -36,6 +38,10 @@ public class GuiWithLaF extends GuiWithFont {
                 updateLaF(ae.getActionCommand());
             }
         };
+        
+        // Register the FlatLaf themes with UIManager
+        FlatLightLaf.installLafInfo();
+        FlatDarkLaf.installLafInfo();
 
         // build Look and Feel submenu
         ButtonGroup groupLookAndFeel = new ButtonGroup();
