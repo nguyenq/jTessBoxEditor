@@ -17,6 +17,7 @@
   * [For developers](#for-developers)
   * [Support](#support)
   * [License](#license)
+  * [Code signing policy](#code-signing-policy)
   * [Dependencies](#dependencies)
   * [Latest Version of README](#latest-version-of-readme)
 
@@ -27,7 +28,7 @@ This package contains an **OCR engine** - `libtesseract` and a **command line pr
 Tesseract 4 adds a new neural net (LSTM) based [OCR engine](https://en.wikipedia.org/wiki/Optical_character_recognition) which is focused on line recognition, but also still supports the legacy Tesseract OCR engine of Tesseract 3 which works by recognizing character patterns. Compatibility with Tesseract 3 is enabled by using the Legacy OCR Engine mode (--oem 0).
 It also needs [traineddata](https://tesseract-ocr.github.io/tessdoc/Data-Files.html) files which support the legacy engine, for example those from the [tessdata](https://github.com/tesseract-ocr/tessdata) repository.
 
-Stefan Weil is the current lead developer. Ray Smith was the lead developer until 2018. The maintainer is Zdenko Podobny. For a list of contributors see [AUTHORS](https://github.com/tesseract-ocr/tesseract/blob/main/AUTHORS)
+Stefan Weil is the current lead developer. Ray Smith was the lead developer until 2017. The maintainer is Zdenko Podobny. For a list of contributors see [AUTHORS](https://github.com/tesseract-ocr/tesseract/blob/main/AUTHORS)
 and GitHub's log of [contributors](https://github.com/tesseract-ocr/tesseract/graphs/contributors).
 
 Tesseract has **unicode (UTF-8) support**, and can **recognize [more than 100 languages](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html)** "out of the box".
@@ -41,11 +42,11 @@ You should note that in many cases, in order to get better OCR results, you'll n
 This project **does not include a GUI application**. If you need one, please see the [3rdParty](https://tesseract-ocr.github.io/tessdoc/User-Projects-%E2%80%93-3rdParty.html) documentation.
 
 Tesseract **can be trained to recognize other languages**.
-See [Tesseract Training](https://tesseract-ocr.github.io/tessdoc/Training-Tesseract.html) for more information.
+See [Tesseract Training](https://tesseract-ocr.github.io/tessdoc/tess5/TrainingTesseract-5.html) for more information.
 
 ## Brief history
 
-Tesseract was originally developed at Hewlett-Packard Laboratories Bristol UK and at Hewlett-Packard Co, Greeley Colorado USA between 1985 and 1994, with some more changes made in 1996 to port to Windows, and some C++izing in 1998. In 2005 Tesseract was open sourced by HP. From 2006 until November 2018 it was developed by Google.
+Tesseract was originally developed at Hewlett-Packard Laboratories Bristol UK and at Hewlett-Packard Co, Greeley Colorado USA between 1985 and 1994, with some more changes made in 1996 to port to Windows, and some C++izing in 1998. In 2005 Tesseract was open sourced by HP. From 2006 until August 2017 it was developed by Google.
 
 Major version 5 is the current stable version and started with release
 [5.0.0](https://github.com/tesseract-ocr/tesseract/releases/tag/5.0.0) on November 30, 2021. Newer minor versions and bugfix versions are available from
@@ -114,16 +115,43 @@ Please report an issue only for a **bug**, not for asking questions.
 
 **NOTE**: This software depends on other packages that may be licensed under different open source licenses.
 
-Tesseract uses [Leptonica library](http://leptonica.com/) which essentially
-uses a [BSD 2-clause license](http://leptonica.com/about-the-license.html).
+Tesseract uses the [Leptonica library](http://www.leptonica.org/) which essentially
+uses a [BSD 2-clause license](http://www.leptonica.org/about-the-license.html).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/),
+certificate by [SignPath Foundation](https://signpath.org/).
+
+The signature covers the Tesseract installer for Windows and the
+Windows executables and libraries (PE files) in it which are built
+from the code in this repository, including the uninstaller that the
+installer writes to the target system. DLLs from other open source
+projects, the trained data and the Java ScrollView jar are not signed.
+
+Team roles and their members:
+
+* Contributors: Anybody can propose changes with a pull request.
+  Changes from contributors who are not committers are only merged after
+  a review by a committer.
+* Committers and reviewers: The owners of the
+  [tesseract-ocr organisation](https://github.com/tesseract-ocr) and the
+  other members and collaborators with write access to this repository.
+  They can approve and merge pull requests.
+* Approvers of signing requests:
+  The [owners](https://github.com/orgs/tesseract-ocr/people?query=role%3Aowner)
+  of the organisation.
+
+Privacy policy: This program will not transfer any information to other
+networked systems unless specifically requested by the user or the person
+installing or operating it.
 
 ## Dependencies
 
-Tesseract uses [Leptonica library](https://github.com/DanBloomberg/leptonica)
-for opening input images (e.g. not documents like pdf).
-It is suggested to use leptonica with built-in support for [zlib](https://zlib.net),
+Tesseract uses the [Leptonica](https://github.com/DanBloomberg/leptonica)
+library for reading and writing images. It is suggested to use Leptonica with built-in support for [zlib](https://zlib.net),
 [png](https://sourceforge.net/projects/libpng) and
-[tiff](http://www.simplesystems.org/libtiff) (for multipage tiff).
+[tiff](http://www.simplesystems.org/libtiff).
 
 ## Latest Version of README
 
